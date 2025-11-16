@@ -1,5 +1,7 @@
 import { Router, Request, Response, NextFunction } from 'express'
-import User from '../schemas/user'
+import { User } from "../models/User";
+import { Document } from "mongoose";
+
 import generateUserToken from '../utils/generate-user-and-token'
 import { LoginRequest } from '../types/index'
 
@@ -27,10 +29,13 @@ async function createUserToken(
   }
 
   try {
-    const user = await User.findOne({ email: req.body.email }, '+password')
+    const user = await User.findOne(
+      { email: req.body.email },
+      '+password'
+    ) as (Document & InstanceType<typeof User>);
 
     if (!user) {
-      console.error('User not found. Sending 404 to client')
+      console.error('User not found. Sending 401 to client')
       res.status(401).end()
       return
     }
@@ -45,12 +50,13 @@ async function createUserToken(
     }
 
     if (!result.isOk) {
-      console.error('User password is invalid. Sending 401 to client')
+      console.error('Invalid password. Sending 401 to client')
       res.status(401).end()
       return
     }
 
-    const response = await generateUserToken(req, user)
+    const response = await generateUserToken(req, user.toObject());
+
 
     res.status(201).json(response)
   } catch (err) {

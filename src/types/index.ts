@@ -2,10 +2,10 @@ import { Document, Types } from 'mongoose'
 
 // User Types
 export interface IUser extends Document {
-  _id: Types.ObjectId
+  _id: Types.ObjectId | string
   email: string
   password: string
-  role: Types.ObjectId
+  role: Types.ObjectId | string
   firstName: string
   lastName: string
   phone?: string
@@ -14,17 +14,21 @@ export interface IUser extends Document {
   isActive: boolean
   checkPassword(potentialPassword: string): Promise<{ isOk: boolean; isLocked: boolean }>
 }
-
-export type GovernmentIdType = 'cuil' | 'cuit' | 'dni' | 'lc' | 'le' | 'pas'
-
 // Role Types
 export interface IRole extends Document {
-  _id: Types.ObjectId
+  _id: Types.ObjectId | string
   name: string
   description?: string
   permissions: string[]
   isActive: boolean
 }
+
+
+
+export type GovernmentIdType = 'cuil' | 'cuit' | 'dni' | 'lc' | 'le' | 'pas'
+
+// Role Types
+
 
 // JWT Payload
 export interface JWTPayload {

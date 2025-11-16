@@ -6,7 +6,8 @@
   "scripts": {
     "build": "tsc",
     "start": "node ./dist/bin/www.js",
-    "dev": "NODE_ENV=development nodemon --exec \"node --loader ts-node/esm ./src/bin/www.ts\"",
+    "dev": "nodemon --exec \"node --loader ts-node/esm ./src/bin/www.ts\"",
+
     "dev:build": "NODE_ENV=development nodemon --exec \"npm run build && node ./dist/bin/www.js\"",
     "prettify": "prettier --write '**/*.{js,ts,json,md}'",
     "lint": "eslint .",
